@@ -184,6 +184,30 @@ def test_rejects_inline_tag_attributes_but_allows_quoted_equals_text():
     assert valid.document.nodes[0].children[0].value == '"A = B"'
 
 
+
+def test_nested_tag_diagnostic_span_tracks_indentation_and_source_line():
+    raw_line = "        <button Start color=red> ## trailing note"
+    statement = "<button Start color=red>"
+    result = parse(
+        "PAGES\n"
+        "    <page Home>\n"
+        f"{raw_line}\n",
+        source="nested.cudl",
+    )
+
+    diagnostic = result.diagnostics[0]
+    assert diagnostic.code == "CUDL1009"
+    assert diagnostic.source == "nested.cudl"
+    assert diagnostic.line == 3
+    assert diagnostic.column == 9
+    assert diagnostic.end_column == 9 + len(statement)
+    assert diagnostic.line_text == raw_line
+    rendered = diagnostic.format()
+    assert "nested.cudl:3:9: error CUDL1009" in rendered
+    assert "^" * len(statement) in rendered
+
+
+
 def test_rejects_malformed_function_names_and_missing_argument_separator():
     for statement in ("@", "@9start", "@start!", "@start#person"):
         result = parse(f"SCRIPTS\n    {statement}\n", source="functions.cudl")
