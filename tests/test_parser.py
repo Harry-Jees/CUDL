@@ -229,3 +229,32 @@ def test_malformed_function_diagnostic_is_stable():
     first = parse("SCRIPTS\n    @bad!\n", source="stable.cudl").diagnostics[0].to_dict()
     second = parse("SCRIPTS\n    @bad!\n", source="stable.cudl").diagnostics[0].to_dict()
     assert first == second
+
+
+def test_parser_reports_unterminated_quoted_values_with_source_span():
+    result = parse('PAGES\\n    <title "unfinished>\\n', source="quotes.cudl")
+    diagnostic = result.diagnostics[0]
+
+    assert diagnostic.code == "CUDL1011"
+    assert diagnostic.source == "quotes.cudl"
+    assert diagnostic.line == 2
+    assert diagnostic.column == 12
+    assert diagnostic.end_column == 13
+    assert diagnostic.line_text == '    <title "unfinished>'
+
+
+def test_parser_accepts_escaped_quotes_and_apostrophes_in_unquoted_text():
+    quoted = parse('PAGES\\n    <title "say \\\\"hello\\\\"">\\n')
+    unquoted = parse("PAGES\\n    <text Don't panic>\\n")
+
+    assert not quoted.has_errors
+    assert not unquoted.has_errors
+
+
+def test_parser_reports_unterminated_assignment_string_before_comment():
+    result = parse('SCRIPTS\\n    #message = "unfinished ## still in literal\\n', source="script.cudl")
+
+    assert result.has_errors
+    assert result.diagnostics[0].code == "CUDL1011"
+    assert result.diagnostics[0].line == 2
+    assert result.diagnostics[0].column == 16
