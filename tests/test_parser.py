@@ -231,8 +231,9 @@ def test_malformed_function_diagnostic_is_stable():
     assert first == second
 
 
+
 def test_parser_reports_unterminated_quoted_values_with_source_span():
-    result = parse('PAGES\\n    <title "unfinished>\\n', source="quotes.cudl")
+    result = parse('PAGES\n    <title "unfinished>\n', source="quotes.cudl")
     diagnostic = result.diagnostics[0]
 
     assert diagnostic.code == "CUDL1011"
@@ -244,15 +245,19 @@ def test_parser_reports_unterminated_quoted_values_with_source_span():
 
 
 def test_parser_accepts_escaped_quotes_and_apostrophes_in_unquoted_text():
-    quoted = parse('PAGES\\n    <title "say \\\\"hello\\\\"">\\n')
-    unquoted = parse("PAGES\\n    <text Don't panic>\\n")
+    quoted = parse("""PAGES
+    <title "say \\"hello\\"">
+""")
+    unquoted = parse("""PAGES
+    <text Don't panic>
+""")
 
     assert not quoted.has_errors
     assert not unquoted.has_errors
 
 
 def test_parser_reports_unterminated_assignment_string_before_comment():
-    result = parse('SCRIPTS\\n    #message = "unfinished ## still in literal\\n', source="script.cudl")
+    result = parse('SCRIPTS\n    #message = "unfinished ## still in literal\n', source="script.cudl")
 
     assert result.has_errors
     assert result.diagnostics[0].code == "CUDL1011"
