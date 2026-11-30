@@ -66,21 +66,23 @@ those results to filter and package content. Their architecture, proposed APIs,
 safety boundaries and implementation stages are specified in
 [`docs/indermos-picker-toolchain.md`](docs/indermos-picker-toolchain.md).
 
-**Status:** the repository currently has a basic local CUDL module resolver
-and dependency-first ordering. Full stack identification, third-party package resolution, and complete
-multi-host PICKER bundle generation are proposed work. Host-aware native
-script selection is implemented through `cudl picker`; repeat `--host` to preview separate outputs for multiple hosts. Unknown script languages are preserved in source/IR, excluded from selections and reported as warnings.
+**Status:** the repository contains a v1.0.0-rc.1 review candidate merged to
+`main`; it is not a published release or Git tag. The Python parser, compiler,
+IR and CLI are the supported core. The React adapter is a prototype and
+conformance surface, not a production UI runtime. Full stack identification,
+third-party package resolution, and complete multi-host PICKER bundle
+generation remain proposed work. Host-aware native script selection is
+implemented through `cudl picker`; repeat `--host` to preview separate
+outputs for multiple hosts. Unknown script languages are preserved in
+source/IR, excluded from selections and reported as warnings.
 
 ## Current status
 
-CUDL is in its foundation stage. The repository includes an indentation-based
-parser, a versioned intermediate representation, module and component
-resolution, safe dynamic values, a bounded native script runtime, and an early
-React adapter with a first five-part application entry point. The five-part
-bundle validator accepts sections in any order and normalizes application IR.
-A pure device-aware KIT route selector and `cudl routes` preview command are
-implemented. Host-aware PICKER selection of compatible native script blocks
-is implemented and can be inspected with `cudl picker`; repeated `--host` flags produce independent multi-host previews. Portable bundle packaging, platform rendering and adapter capability discovery remain staged. An experimental numeric TIME compiler and
+The v1.0.0-rc.1 candidate consolidates the current indentation-first language
+contract and the implemented Python core / React IR adapter boundary. The
+five-part bundle validator accepts sections in any order and normalizes
+application IR. A pure device-aware KIT route selector and `cudl routes`
+preview command are implemented. An experimental numeric TIME compiler and
 deterministic evaluator support bounded timeline, scene, track, keyframe,
 interpolation and playback-mode semantics; host rendering, event dispatch,
 non-numeric interpolation and production TIME adapters remain in development.
@@ -91,6 +93,11 @@ interpolation. It does not execute arbitrary host-language blocks. Native
 Python, JavaScript, Java and C/C++ execution, general-purpose control flow,
 a CUDL-owned garbage collector and full JSON block interoperability are not
 currently implemented.
+
+The React adapter consumes validated IR and supports the documented renderer
+subset. The host supplies IR and owns application startup, routing, state,
+lifecycle and bundling. It does not provide a complete event system,
+responsive/theme runtime, or automatic `.cudl` application bundler.
 
 ## Example conformance
 
@@ -125,5 +132,5 @@ pytest
   adapter, tests, documentation, and CI agree.
 
 CUDL is an evolving language. The five-part specification describes the
-intended direction; consult implementation tests and release notes for
-currently executable features.
+intended direction; consult the canonical syntax contract, release notes and
+implementation-status tables for the exact v1 candidate boundary.
