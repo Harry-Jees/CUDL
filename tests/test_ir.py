@@ -121,8 +121,8 @@ def test_ir_deserializer_rejects_semantically_inconsistent_categories():
 
 def test_canonical_visual_fragment_has_stable_ir_golden():
     parsed = parse(
-        "<page Home>\\n"
-        "    <title Welcome>\\n",
+        "<page Home>\n"
+        "    <title Welcome>\n",
         source="pages/home.cudl",
     )
     assert not parsed.has_errors
