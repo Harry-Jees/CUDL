@@ -39,7 +39,8 @@ fragment; a fragment is not a complete five-part application.
 - Built-in keywords, section names and tag names are case-insensitive.
 - User-defined names preserve spelling; symbol lookup is case-insensitive.
 - Blank lines are insignificant.
-- Ordinary text is unquoted unless escaping or special characters require quotes.\n- Quoted literals are single-line; an unmatched opening quote is a parser error (CUDL1011).
+- Ordinary text is unquoted unless escaping or special characters require quotes.
+- Quoted literals are single-line; an unmatched opening quote is a parser error (CUDL1011).
 - `#` introduces variables/references; `##` introduces comments.
 - `@` is reserved for function declarations and calls in SCRIPTS.
 - Square brackets are reserved for indexing, not collection literals.
@@ -213,7 +214,11 @@ React integration is a TypeScript adapter. Keep the IR language-neutral so
 future native implementations (potentially Rust) can be introduced without
 changing the language or its source compatibility.
 
-Quoted literals must close on the same source line. The parser reports CUDL1011\nat the opening quote; escaped quote characters are supported. Apostrophes in\nordinary unquoted words are not treated as delimiters.\n\n## 10. Implementation status
+Quoted literals must close on the same source line. The parser reports CUDL1011
+at the opening quote; escaped quote characters are supported. Apostrophes in
+ordinary unquoted words are not treated as delimiters.
+
+## 10. Implementation status
 
 | Capability | Status |
 | --- | --- |
