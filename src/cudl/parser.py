@@ -97,7 +97,7 @@ def _unterminated_string_column(text: str) -> int | None:
         if quote is not None:
             if escaped:
                 escaped = False
-            elif char == "\\\\":
+            elif char == "\\":
                 escaped = True
             elif char == quote:
                 quote = None
