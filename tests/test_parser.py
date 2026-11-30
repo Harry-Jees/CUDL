@@ -189,9 +189,9 @@ def test_nested_tag_diagnostic_span_tracks_indentation_and_source_line():
     raw_line = "        <button Start color=red> ## trailing note"
     statement = "<button Start color=red>"
     result = parse(
-        "PAGES\\n"
-        "    <page Home>\\n"
-        f"{raw_line}\\n",
+        "PAGES\n"
+        "    <page Home>\n"
+        f"{raw_line}\n",
         source="nested.cudl",
     )
 
