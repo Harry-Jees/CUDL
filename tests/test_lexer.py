@@ -48,7 +48,7 @@ def test_tokenizes_hash_variable_and_ignores_double_hash_comment():
 
 
 def test_decodes_string_escapes():
-    tokens = tokenize('text "line\nnext"')
+    tokens = tokenize('text "line\\nnext"')
     string = next(token for token in tokens if token.kind is TokenKind.STRING)
     assert string.value == "line\nnext"
 
