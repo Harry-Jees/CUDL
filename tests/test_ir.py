@@ -118,3 +118,42 @@ def test_ir_deserializer_rejects_semantically_inconsistent_categories():
     script_payload["nodes"][0]["children"][0]["category"] = "component"
     with pytest.raises(IRValidationError, match="semantic category 'declaration'"):
         IRDocument.from_dict(script_payload)
+
+def test_canonical_visual_fragment_has_stable_ir_golden():
+    parsed = parse(
+        "<page Home>\\n"
+        "    <title Welcome>\\n",
+        source="pages/home.cudl",
+    )
+    assert not parsed.has_errors
+
+    expected = {
+        "type": "CUDLIR",
+        "version": 1,
+        "source": "pages/home.cudl",
+        "nodes": [
+            {
+                "kind": "page",
+                "name": "page",
+                "value": "Home",
+                "category": "layout",
+                "source": {"line": 1},
+                "raw_source": None,
+                "children": [
+                    {
+                        "kind": "title",
+                        "name": "title",
+                        "value": "Welcome",
+                        "category": "element",
+                        "source": {"line": 2},
+                        "raw_source": None,
+                        "children": [],
+                    }
+                ],
+            }
+        ],
+    }
+
+    serialized = lower(parsed.document).to_dict()
+    assert serialized == expected
+    assert IRDocument.from_dict(expected).to_dict() == expected
