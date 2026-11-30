@@ -1,6 +1,6 @@
 # CUDL 1.0.0-rc.1 — release candidate notes
 
-**Status:** prepared on the development PR branch for review. This is not a production release, package publication, or Git tag.
+**Status:** merged to `main` on 2026-11-30 as a review candidate. This is not a production release, package publication, or Git tag.
 
 ## Candidate scope
 
@@ -16,9 +16,10 @@ CUDL (Creative Unified Design Language) 1.0.0-rc.1 consolidates the current inde
 
 ## Verification evidence
 
-- Development PR: https://github.com/Harry-Jees/CUDL/pull/22
-- CI: https://github.com/Harry-Jees/CUDL/actions/runs/46376077546 — passed.
-- The workflow ran Python tests, built source and wheel distributions, installed the wheel into a clean virtual environment, smoke-tested the installed CLI against canonical examples, built/tested the React adapter, installed Chromium, and ran the real-browser smoke test.
+- Development PR: https://github.com/Harry-Jees/CUDL/pull/22 (merged to `main`).
+- PR verification: https://github.com/Harry-Jees/CUDL/actions/runs/46378370475 — passed.
+- Main merge verification: https://github.com/Harry-Jees/CUDL/actions/runs/46384484657 — passed.
+- The workflow runs Python tests, builds source and wheel distributions, installs the wheel into a clean virtual environment, smoke-tests the installed CLI against canonical examples, builds/tests the React adapter, installs Chromium, and runs the real-browser smoke test.
 - The branch includes deterministic IR serialization and round-trip coverage for a canonical layout fragment.
 
 ## Known limitations
@@ -31,4 +32,4 @@ The candidate package version is `1.0.0rc1` (PEP 440). The React adapter package
 
 ## Release decision
 
-This is a review candidate only. Review the normative grammar, adapter conformance boundary, package metadata/license/dependency compatibility, and all known limitations before approving a final v1 release. Do not interpret this document as a claim that unsupported runtime features are implemented.
+This remains a review candidate, not a final v1 release. The living [release-readiness checklist](V1-RELEASE-READINESS.md) still contains open acceptance gates for grammar-wide conformance, end-to-end CLI output, source-span and resource-limit coverage, clean-checkout verification, and package/dependency/license review. Do not interpret the merge or passing CI as completion of those unchecked gates, or as a claim that unsupported runtime features are implemented.
