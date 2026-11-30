@@ -58,6 +58,17 @@ def test_rejects_unclosed_string():
         tokenize('title "unfinished')
 
 
+
+def test_unclosed_string_reports_exact_location_in_nested_multiline_source():
+    source = 'PAGES\\n    <page Home>\\n        <text "unfinished\\n'
+
+    with pytest.raises(LexError, match="Unterminated string") as error:
+        tokenize(source)
+
+    assert error.value.line == 3
+    assert error.value.column == 15
+
+
 def test_rejects_indentation_jump():
     with pytest.raises(LexError, match="Unexpected indentation"):
         tokenize("page Home\n        title jump")
