@@ -13,7 +13,8 @@ This checklist is evidence-oriented and deliberately distinguishes implemented b
 - [x] CI renders nested adapter output through `react-dom/server`, checking actual React DOM serialization, HTML escaping, source metadata and the unknown-tag fallback.
 
 ## Acceptance gates before a v1 candidate
-- [x] Freeze the normative v1 grammar for the 1.0.0-rc.1 candidate in `docs/CANONICAL-SYNTAX.md`.\n- [ ] Complete a test for every documented construct against the frozen grammar; the current lexer/parser conformance matrix covers the core syntax and CUDL1011 quoted-literal boundary, but the full grammar matrix remains open.
+- [x] Freeze the normative v1 grammar for the 1.0.0-rc.1 candidate in `docs/CANONICAL-SYNTAX.md`.
+- [ ] Complete a test for every documented construct against the frozen grammar; the current lexer/parser conformance matrix covers the core syntax and CUDL1011 quoted-literal boundary, but the full grammar matrix remains open.
 - [ ] Verify the CLI end-to-end from source file to stable IR and React output.
 - [ ] Confirm source-span behavior across multiline strings, indentation and nested tags.
 - [ ] Verify resource limits for parser depth, node count, source bytes and IR payloads.
