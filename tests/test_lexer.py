@@ -48,7 +48,7 @@ def test_tokenizes_hash_variable_and_ignores_double_hash_comment():
 
 
 def test_decodes_string_escapes():
-    tokens = tokenize('text "line\\nnext"')
+    tokens = tokenize('text "line\nnext"')
     string = next(token for token in tokens if token.kind is TokenKind.STRING)
     assert string.value == "line\nnext"
 
@@ -60,7 +60,7 @@ def test_rejects_unclosed_string():
 
 
 def test_unclosed_string_reports_exact_location_in_nested_multiline_source():
-    source = 'PAGES\\n    <page Home>\\n        <text "unfinished\\n'
+    source = 'PAGES\n    <page Home>\n        <text "unfinished\n'
 
     with pytest.raises(LexError, match="Unterminated string") as error:
         tokenize(source)
