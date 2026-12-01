@@ -114,7 +114,7 @@ def test_preserves_double_hash_inside_quoted_string_before_trailing_comment():
     assert not any(token.value == "discard" for token in tokens)
 
 def test_tokenizer_preserves_apostrophes_in_unquoted_words_before_comments():
-    tokens = tokenize("Don't panic ## discard this\\n")
+    tokens = tokenize("Don't panic ## discard this\n")
     identifiers = [token.value for token in tokens if token.kind is TokenKind.IDENTIFIER]
 
     assert identifiers == ["Don't", "panic"]
