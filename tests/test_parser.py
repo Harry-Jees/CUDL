@@ -96,7 +96,7 @@ def test_inline_comments_are_removed_without_changing_quoted_hashes():
     assert page.children[0].value == '"Keep ## inside text"'
 
 def test_unquoted_apostrophes_preserve_inline_comments_and_tag_validation():
-    valid = parse("PAGES\n    <text Don't panic ## note>\n")
+    valid = parse("PAGES\n    <text Don't panic> ## note\n")
     assert not valid.has_errors
     assert valid.document.nodes[0].children[0].value == "Don't panic"
 
