@@ -100,7 +100,7 @@ def test_unquoted_apostrophes_preserve_inline_comments_and_tag_validation():
     assert not valid.has_errors
     assert valid.document.nodes[0].children[0].value == "Don't panic"
 
-    invalid = parse("PAGES\\n    <text Don't value=red>\\n")
+    invalid = parse("PAGES\n    <text Don't value=red>\n")
     assert invalid.has_errors
     assert invalid.diagnostics[0].code == "CUDL1009"
 
