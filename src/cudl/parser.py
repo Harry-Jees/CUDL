@@ -76,7 +76,9 @@ def _strip_comment(text: str) -> str:
                 escaped = True
             elif char == quote:
                 quote = None
-        elif char in ("'", '"'):
+        elif char in ("'", '"') and (
+            index == 0 or text[index - 1].isspace() or text[index - 1] in "=(,["
+        ):
             quote = char
         elif text.startswith("##", index):
             return text[:index].rstrip()
@@ -121,7 +123,9 @@ def _has_unquoted_assignment(value: str) -> bool:
                 escaped = True
             elif char == quote:
                 quote = None
-        elif char in ("'", '"'):
+        elif char in ("'", '"') and (
+            index == 0 or value[index - 1].isspace() or value[index - 1] in "=(,["
+        ):
             quote = char
         elif char == "=":
             left = value[:index].rstrip()
