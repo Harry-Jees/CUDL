@@ -95,6 +95,16 @@ def test_inline_comments_are_removed_without_changing_quoted_hashes():
     assert page.value == "Home"
     assert page.children[0].value == '"Keep ## inside text"'
 
+def test_unquoted_apostrophes_preserve_inline_comments_and_tag_validation():
+    valid = parse("PAGES\\n    <text Don't panic ## note>\\n")
+    assert not valid.has_errors
+    assert valid.document.nodes[0].children[0].value == "Don't panic"
+
+    invalid = parse("PAGES\\n    <text Don't value=red>\\n")
+    assert invalid.has_errors
+    assert invalid.diagnostics[0].code == "CUDL1009"
+
+
 
 def test_rejects_invalid_hash_variable_statements():
     for source in ("# = value\n", "#9name = value\n", "#name\n", "#name =\n"):
