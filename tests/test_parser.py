@@ -95,6 +95,16 @@ def test_inline_comments_are_removed_without_changing_quoted_hashes():
     assert page.value == "Home"
     assert page.children[0].value == '"Keep ## inside text"'
 
+def test_unquoted_apostrophes_preserve_inline_comments_and_tag_validation():
+    valid = parse("PAGES\n    <text Don't panic> ## note\n")
+    assert not valid.has_errors
+    assert valid.document.nodes[0].children[0].value == "Don't panic"
+
+    invalid = parse("PAGES\n    <text Don't value=red>\n")
+    assert invalid.has_errors
+    assert invalid.diagnostics[0].code == "CUDL1009"
+
+
 
 def test_rejects_invalid_hash_variable_statements():
     for source in ("# = value\n", "#9name = value\n", "#name\n", "#name =\n"):
@@ -229,3 +239,58 @@ def test_malformed_function_diagnostic_is_stable():
     first = parse("SCRIPTS\n    @bad!\n", source="stable.cudl").diagnostics[0].to_dict()
     second = parse("SCRIPTS\n    @bad!\n", source="stable.cudl").diagnostics[0].to_dict()
     assert first == second
+
+
+
+def test_parser_reports_unterminated_quoted_values_with_source_span():
+    result = parse('PAGES\n    <title "unfinished>\n', source="quotes.cudl")
+    diagnostic = result.diagnostics[0]
+
+    assert diagnostic.code == "CUDL1011"
+    assert diagnostic.source == "quotes.cudl"
+    assert diagnostic.line == 2
+    assert diagnostic.column == 12
+    assert diagnostic.end_column == 13
+    assert diagnostic.line_text == '    <title "unfinished>'
+
+
+def test_parser_accepts_escaped_quotes_and_apostrophes_in_unquoted_text():
+    quoted = parse("""PAGES
+    <title "say \\"hello\\"">
+""")
+    unquoted = parse("""PAGES
+    <text Don't panic>
+""")
+
+    assert not quoted.has_errors
+    assert not unquoted.has_errors
+
+
+def test_parser_reports_unterminated_assignment_string_before_comment():
+    result = parse('SCRIPTS\n    #message = "unfinished ## still in literal\n', source="script.cudl")
+
+    assert result.has_errors
+    assert result.diagnostics[0].code == "CUDL1011"
+    assert result.diagnostics[0].line == 2
+    assert result.diagnostics[0].column == 16
+
+
+def test_parser_recognizes_quoted_operands_after_expression_operators():
+    result = parse("""SCRIPTS
+    #joined = #left+"x##y" ## trailing note
+""")
+
+    assert not result.has_errors
+    assert result.document.nodes[0].children[0].value == '#joined = #left+"x##y"'
+
+    unfinished = parse(
+        """SCRIPTS
+    #joined = #left+"unfinished
+""",
+        source="operator-quotes.cudl",
+    )
+    diagnostic = unfinished.diagnostics[0]
+    assert diagnostic.code == "CUDL1011"
+    assert diagnostic.source == "operator-quotes.cudl"
+    assert diagnostic.line == 2
+    assert diagnostic.column == 21

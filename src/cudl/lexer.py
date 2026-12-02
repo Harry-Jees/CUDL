@@ -131,7 +131,9 @@ def tokenize(source: str) -> list[Token]:
                 break
             column = i + 1
 
-            if char in ('"', "'"):
+            if char in ('"', "'") and (
+                i == width or raw[i - 1].isspace() or raw[i - 1] in "=(,[+-*/%<>!"
+            ):
                 quote = char
                 start = i
                 i += 1
@@ -189,7 +191,7 @@ def tokenize(source: str) -> list[Token]:
             if char.isalpha() or char == "_":
                 start = i
                 i += 1
-                while i < len(raw) and (raw[i].isalnum() or raw[i] in "_-"):
+                while i < len(raw) and (raw[i].isalnum() or raw[i] in "_-'"):
                     i += 1
                 emit(Token(TokenKind.IDENTIFIER, raw[start:i], line_no, column))
                 continue

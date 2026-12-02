@@ -1,7 +1,9 @@
 # CUDL canonical syntax contract
 
-Status: normative v1 syntax decisions. The parser, reference runtime, IR and
-host adapters remain the source of truth for what is executable.
+Status: FROZEN normative v1 syntax contract for the 1.0.0-rc.1 review candidate.
+The parser, reference runtime, IR and host adapters remain the source of truth
+for what is executable. Grammar changes after this freeze require an explicit
+version decision and coordinated parser, IR, example and conformance updates.
 
 ## 1. Application shape
 
@@ -169,3 +171,13 @@ may be introduced to avoid resolving an ambiguity.
 The implementation must produce a clear diagnostic for unsupported or
 ambiguous constructs. It must not silently reinterpret a variable, comment,
 function or visual component tag.
+
+
+## 8. Quoted literal boundary
+
+Quoted values are single-line. The public parser rejects an unmatched opening
+single or double quote with diagnostic **CUDL1011**, pointing to the opening
+quote. Escaped quote characters are preserved as literal content. An
+apostrophe inside an ordinary unquoted word is not a delimiter. Multiline
+quoted literals are not part of v1; use a native block only when the host
+adapter explicitly supports that opaque source mode.

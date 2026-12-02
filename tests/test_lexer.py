@@ -112,3 +112,27 @@ def test_preserves_double_hash_inside_quoted_string_before_trailing_comment():
     string = next(token for token in tokens if token.kind is TokenKind.STRING)
     assert string.value == "keep ## inside"
     assert not any(token.value == "discard" for token in tokens)
+
+def test_tokenizer_preserves_apostrophes_in_unquoted_words_before_comments():
+    tokens = tokenize("Don't panic ## discard this\n")
+    identifiers = [token.value for token in tokens if token.kind is TokenKind.IDENTIFIER]
+
+    assert identifiers == ["Don't", "panic"]
+    assert not any(token.value == "discard" for token in tokens)
+
+
+def test_tokenizer_recognizes_single_quoted_literals_at_token_boundaries():
+    tokens = tokenize("text 'quoted value'")
+    string = next(token for token in tokens if token.kind is TokenKind.STRING)
+
+    assert string.value == "quoted value"
+
+
+def test_tokenizer_recognizes_quoted_operands_after_expression_operators():
+    source = """script
+    #joined = #left+"x"
+"""
+    tokens = tokenize(source)
+    string = next(token for token in tokens if token.kind is TokenKind.STRING)
+
+    assert string.value == "x"

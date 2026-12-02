@@ -76,12 +76,39 @@ def _strip_comment(text: str) -> str:
                 escaped = True
             elif char == quote:
                 quote = None
-        elif char in ("'", '"'):
+        elif char in ("'", '"') and (
+            index == 0 or text[index - 1].isspace() or text[index - 1] in "=(,[+-*/%<>!"
+        ):
             quote = char
         elif text.startswith("##", index):
             return text[:index].rstrip()
         index += 1
     return text.strip()
+
+
+def _unterminated_string_column(text: str) -> int | None:
+    """Return the opening column of an unterminated quoted value, if any.
+
+    Quotes begin a literal only at a token boundary. This keeps apostrophes in
+    ordinary unquoted text (for example, "don't") from being misread.
+    """
+    quote: str | None = None
+    start = 0
+    escaped = False
+    for index, char in enumerate(text):
+        if quote is not None:
+            if escaped:
+                escaped = False
+            elif char == "\\":
+                escaped = True
+            elif char == quote:
+                quote = None
+        elif char in ("'", '"') and (
+            index == 0 or text[index - 1].isspace() or text[index - 1] in "=(,[+-*/%<>!"
+        ):
+            quote = char
+            start = index
+    return start + 1 if quote is not None else None
 
 
 def _has_unquoted_assignment(value: str) -> bool:
@@ -96,7 +123,9 @@ def _has_unquoted_assignment(value: str) -> bool:
                 escaped = True
             elif char == quote:
                 quote = None
-        elif char in ("'", '"'):
+        elif char in ("'", '"') and (
+            index == 0 or value[index - 1].isspace() or value[index - 1] in "=(,[+-*/%<>!"
+        ):
             quote = char
         elif char == "=":
             left = value[:index].rstrip()
@@ -238,6 +267,22 @@ def parse(text: str, source: str | None = None) -> ParseResult:
 
         statement = _strip_comment(raw[indent:])
         if not statement:
+            continue
+
+        unterminated_column = _unterminated_string_column(statement)
+        if unterminated_column is not None:
+            column = indent + unterminated_column
+            diagnostics.append(Diagnostic(
+                code="CUDL1011",
+                message="Quoted text must close on the same source line.",
+                severity=Severity.ERROR,
+                line=line_number,
+                column=column,
+                source=source,
+                suggestion="Close the quote on this line or use unquoted text for an ordinary phrase.",
+                end_column=column + 1,
+                line_text=raw,
+            ))
             continue
 
         tag_match = _TAG.fullmatch(statement)

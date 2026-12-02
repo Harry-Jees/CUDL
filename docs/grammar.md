@@ -234,3 +234,28 @@ indented name = value lines. Quote text when it must preserve characters
 that would otherwise look like syntax. A function statement is @name
 with optional whitespace-separated arguments; function calls do not use
 parentheses.
+
+
+## 14. Frozen v1 grammar and quote diagnostics
+
+The syntax in [CANONICAL-SYNTAX.md](CANONICAL-SYNTAX.md) is frozen for the
+1.0.0-rc.1 review candidate. This is a compatibility boundary, not a promise
+that every documented construct is executable by every adapter. A change to
+the accepted grammar requires an explicit version decision and updates to the
+canonical contract, parser, IR, examples and conformance tests together.
+
+Quoted literals are single-line values. An opening quote without a matching
+closing quote is rejected by the public parser as **CUDL1011**, with the
+opening quote's source column and line context. Escaped quotes remain inside
+the literal. Apostrophes in ordinary unquoted words (for example, `don't`)
+are not string delimiters. The lexer independently reports unterminated
+string tokens when used directly.
+
+| Contract | Parser/conformance evidence |
+| --- | --- |
+| Four-space indentation, tabs and indentation jumps | `test_reports_non_four_space_indentation`, `test_reports_tabs_in_indentation`, `test_rejects_indentation_jump` |
+| `##` comments and `#name` variables | `test_ignores_double_hash_comments_but_keeps_hash_variables`, `test_tokenizes_hash_variable_and_ignores_double_hash_comment` |
+| Angle tags, no closing tags or inline attributes | `test_parses_indentation_scoped_layout_and_custom_component_tags`, `test_rejects_explicit_closing_layout_tags`, `test_rejects_inline_tag_attributes_but_allows_quoted_equals_text` |
+| `@name` functions and separated arguments | `test_preserves_hash_variables_and_at_functions`, `test_rejects_malformed_function_names_and_missing_argument_separator` |
+| Bounded source, line, depth, node and token counts | Resource-limit tests in `tests/test_parser.py` and `tests/test_lexer.py` |
+| Single-line quoted values and escaped delimiters | `test_parser_reports_unterminated_quoted_values_with_source_span`, `test_parser_accepts_escaped_quotes_and_apostrophes_in_unquoted_text` |
