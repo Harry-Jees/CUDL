@@ -273,3 +273,20 @@ def test_parser_reports_unterminated_assignment_string_before_comment():
     assert result.diagnostics[0].code == "CUDL1011"
     assert result.diagnostics[0].line == 2
     assert result.diagnostics[0].column == 16
+
+
+def test_parser_recognizes_quoted_operands_after_expression_operators():
+    result = parse('SCRIPTS\\n    #joined = #left+"x##y" ## trailing note\\n')
+
+    assert not result.has_errors
+    assert result.document.nodes[0].children[0].value == '#joined = #left+"x##y"'
+
+    unfinished = parse(
+        'SCRIPTS\\n    #joined = #left+"unfinished\\n',
+        source="operator-quotes.cudl",
+    )
+    diagnostic = unfinished.diagnostics[0]
+    assert diagnostic.code == "CUDL1011"
+    assert diagnostic.source == "operator-quotes.cudl"
+    assert diagnostic.line == 2
+    assert diagnostic.column == 21

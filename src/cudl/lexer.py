@@ -132,7 +132,7 @@ def tokenize(source: str) -> list[Token]:
             column = i + 1
 
             if char in ('"', "'") and (
-                i == width or raw[i - 1].isspace() or raw[i - 1] in "=(,["
+                i == width or raw[i - 1].isspace() or raw[i - 1] in "=(,[+-*/%<>!"
             ):
                 quote = char
                 start = i

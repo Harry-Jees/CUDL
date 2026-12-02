@@ -120,3 +120,15 @@ def test_unknown_functions_and_wrong_argument_counts_are_reported():
             "        return #left + #right\n"
             "    @add 10\n"
         )
+
+
+def test_string_concatenation_accepts_quoted_operand_after_operator():
+    result = run_script(
+        'script\\n'
+        '    #left = Hello\\n'
+        '    #joined = #left+" world"\\n'
+        '    print #joined\\n'
+    )
+
+    assert result.variables["joined"] == "Hello world"
+    assert result.output == ["Hello world"]

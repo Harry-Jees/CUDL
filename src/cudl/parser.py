@@ -77,7 +77,7 @@ def _strip_comment(text: str) -> str:
             elif char == quote:
                 quote = None
         elif char in ("'", '"') and (
-            index == 0 or text[index - 1].isspace() or text[index - 1] in "=(,["
+            index == 0 or text[index - 1].isspace() or text[index - 1] in "=(,[+-*/%<>!"
         ):
             quote = char
         elif text.startswith("##", index):
@@ -104,7 +104,7 @@ def _unterminated_string_column(text: str) -> int | None:
             elif char == quote:
                 quote = None
         elif char in ("'", '"') and (
-            index == 0 or text[index - 1].isspace() or text[index - 1] in "=(,["
+            index == 0 or text[index - 1].isspace() or text[index - 1] in "=(,[+-*/%<>!"
         ):
             quote = char
             start = index
@@ -124,7 +124,7 @@ def _has_unquoted_assignment(value: str) -> bool:
             elif char == quote:
                 quote = None
         elif char in ("'", '"') and (
-            index == 0 or value[index - 1].isspace() or value[index - 1] in "=(,["
+            index == 0 or value[index - 1].isspace() or value[index - 1] in "=(,[+-*/%<>!"
         ):
             quote = char
         elif char == "=":
