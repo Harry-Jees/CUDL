@@ -129,7 +129,10 @@ def test_tokenizer_recognizes_single_quoted_literals_at_token_boundaries():
 
 
 def test_tokenizer_recognizes_quoted_operands_after_expression_operators():
-    tokens = tokenize('script\\n    #joined = #left+"x"\\n')
+    source = """script
+    #joined = #left+"x"
+"""
+    tokens = tokenize(source)
     string = next(token for token in tokens if token.kind is TokenKind.STRING)
 
     assert string.value == "x"
