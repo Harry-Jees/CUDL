@@ -4,9 +4,11 @@
 for describing application configuration, reusable components, pages, program
 logic, and time-based experiences inside existing applications.
 
-CUDL does not replace the host application or its runtime. A host project such
-as React, Python, Java, or C integrates CUDL through compatible adapters. The
-host remains responsible for application execution and lifecycle.
+CUDL does not replace the host application or its runtime. A host integrates
+CUDL through a compatible adapter and remains responsible for application
+execution and lifecycle. The supported adapter in this v1 release is the
+TypeScript React adapter; other host integrations are staged or proposed work,
+not supported v1 adapters.
 
 ## Five core parts
 
@@ -73,18 +75,19 @@ script selection is implemented through `cudl picker`; repeat `--host` to previe
 
 ## Current status
 
-CUDL is in its foundation stage. The repository includes an indentation-based
-parser, a versioned intermediate representation, module and component
-resolution, safe dynamic values, a bounded native script runtime, and an early
-React adapter with a first five-part application entry point. The five-part
-bundle validator accepts sections in any order and normalizes application IR.
-A pure device-aware KIT route selector and `cudl routes` preview command are
-implemented. Host-aware PICKER selection of compatible native script blocks
-is implemented and can be inspected with `cudl picker`; repeated `--host` flags produce independent multi-host previews. Portable bundle packaging, platform rendering and adapter capability discovery remain staged. An experimental numeric TIME compiler and
-deterministic evaluator support bounded timeline, scene, track, keyframe,
-interpolation and playback-mode semantics; host rendering, event dispatch,
-non-numeric interpolation and production TIME adapters remain in development.
-
+CUDL v1.0.0-rc.1 readiness is integrated on `main`. The repository includes
+the indentation-first parser, source-aware diagnostics, versioned and validated
+application IR, five-part bundle validation, CLI tooling, canonical example
+conformance checks, package metadata and a supported TypeScript React adapter.
+The React adapter is a prototype/conformance surface, not a production UI
+runtime; its supported subset and host-rendering responsibilities are documented
+separately. Other host integrations (Python, Java, C/C++ and additional
+platform adapters) remain staged or proposed work, not v1-supported adapters.
+The pure KIT route selector and `cudl routes` preview, plus host-aware PICKER
+native-block selection via `cudl picker`, are tooling capabilities and do not
+execute arbitrary native code. Experimental TIME evaluation is limited to the
+implemented numeric subset; host frame delivery, event dispatch and production
+TIME adapters remain staged.
 The reference runtime supports a bounded subset of dynamic assignments,
 safe expressions, hash-path indexing, function calls, return values, and text
 interpolation. It does not execute arbitrary host-language blocks. Native
