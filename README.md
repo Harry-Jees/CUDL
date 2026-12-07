@@ -73,24 +73,27 @@ script selection is implemented through `cudl picker`; repeat `--host` to previe
 
 ## Current status
 
-CUDL is in its foundation stage. The repository includes an indentation-based
-parser, a versioned intermediate representation, module and component
-resolution, safe dynamic values, a bounded native script runtime, and an early
-React adapter with a first five-part application entry point. The five-part
-bundle validator accepts sections in any order and normalizes application IR.
-A pure device-aware KIT route selector and `cudl routes` preview command are
-implemented. Host-aware PICKER selection of compatible native script blocks
-is implemented and can be inspected with `cudl picker`; repeated `--host` flags produce independent multi-host previews. Portable bundle packaging, platform rendering and adapter capability discovery remain staged. An experimental numeric TIME compiler and
-deterministic evaluator support bounded timeline, scene, track, keyframe,
-interpolation and playback-mode semantics; host rendering, event dispatch,
-non-numeric interpolation and production TIME adapters remain in development.
+The repository has completed the core CUDL v1.0.0-rc.1 readiness integration
+on `main`: the indentation-first parser and normative syntax contract,
+versioned validated IR, semantic checks, source-aware diagnostics, CLI,
+package metadata, canonical example checks, and the supported TypeScript React
+adapter's conformance/security test suite are present. The React adapter is a
+bounded prototype/conformance surface, not a production UI runtime.
 
-The reference runtime supports a bounded subset of dynamic assignments,
-safe expressions, hash-path indexing, function calls, return values, and text
-interpolation. It does not execute arbitrary host-language blocks. Native
-Python, JavaScript, Java and C/C++ execution, general-purpose control flow,
-a CUDL-owned garbage collector and full JSON block interoperability are not
-currently implemented.
+The executable v1 surface remains deliberately limited. Consult
+`docs/CANONICAL-SYNTAX.md` for normative syntax and
+`docs/EXAMPLE-CONFORMANCE.md` for the exact checks applied to each example.
+The React adapter supports only its documented IR subset. TIME evaluation is
+experimental and numeric-only; host frame delivery, event dispatch and
+production playback adapters are not part of this release candidate.
+
+CUDL v1 does not provide Python, Java, C or C++ adapters, arbitrary native-code
+execution, general-purpose control-flow statements, collection literals,
+third-party dependency installation, or full multi-host bundle generation.
+Do not infer support from proposed architecture documents or host names in
+examples. Unsupported syntax and adapter capabilities must remain explicit
+and diagnostic.
+
 
 ## Example conformance
 
