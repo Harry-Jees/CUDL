@@ -73,17 +73,27 @@ script selection is implemented through `cudl picker`; repeat `--host` to previe
 
 ## Current status
 
-CUDL is in its foundation stage. The repository includes an indentation-based
-parser, a versioned intermediate representation, module and component
-resolution, safe dynamic values, a bounded native script runtime, and an early
-React adapter with a first five-part application entry point. The five-part
-bundle validator accepts sections in any order and normalizes application IR.
-A pure device-aware KIT route selector and `cudl routes` preview command are
-implemented. Host-aware PICKER selection of compatible native script blocks
-is implemented and can be inspected with `cudl picker`; repeated `--host` flags produce independent multi-host previews. Portable bundle packaging, platform rendering and adapter capability discovery remain staged. An experimental numeric TIME compiler and
-deterministic evaluator support bounded timeline, scene, track, keyframe,
-interpolation and playback-mode semantics; host rendering, event dispatch,
-non-numeric interpolation and production TIME adapters remain in development.
+CUDL v1.0.0-rc.1 readiness is integrated on `main`. The v1 contract is
+indentation-first and normative in `docs/CANONICAL-SYNTAX.md`; checked-in
+examples and their actual validation levels are documented in
+`docs/EXAMPLE-CONFORMANCE.md`. The Python parser, validated versioned IR,
+CLI, source diagnostics, five-part bundle validation, package build and clean
+installation checks are part of the current toolchain.
+
+The supported host adapter for this release is the TypeScript React adapter.
+It is a prototype/conformance surface, not a production UI runtime. Its
+supported subset and URL-safety checks are covered by adapter tests and the
+browser integration workflow. Other host adapters, arbitrary native-code
+execution, full platform rendering, adapter capability discovery and complete
+TIME playback remain outside v1.0.0-rc.1; do not infer support from proposed
+architecture or target declarations.
+
+The reference runtime remains bounded: it supports dynamic assignments,
+safe expressions, hash-path indexing, function calls, return values and text
+interpolation. Unsupported syntax must produce diagnostics rather than be
+silently reinterpreted. The five-part specification describes intended
+architecture beyond the implemented release subset; consult the canonical
+syntax contract, conformance table, tests and release notes for exact support.
 
 The reference runtime supports a bounded subset of dynamic assignments,
 safe expressions, hash-path indexing, function calls, return values, and text
